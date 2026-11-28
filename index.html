@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G2P Burguer &amp; Co.</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="topo">
+    <div class="container navbar-flex">
+      <a href="#topo" class="logo-link">
+        <img src="images/logo-header.png" alt="Logo G2P Burguer & Co." class="logo-header" />
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="cardapio.pdf" target="_blank">O CARDÁPIO</a>
+        <a href="#historia">NOSSA HISTÓRIA</a>
+        <a href="#unidades">UNIDADES</a>
+        <a href="#contato">CONTATO</a>
+      </nav>
+
+      <div class="navbar-acoes">
+        <!-- Botão do Carrinho (visível no desktop e no mobile) -->
+        <button class="btn-carrinho" id="btnAbrirCarrinho" aria-label="Abrir carrinho">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="texto-carrinho-btn">CARRINHO</span>
+          <span class="contador-carrinho" id="contadorCarrinho">0</span>
+        </button>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (VÍDEO DE FUNDO) -->
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="videos/Burguer-Main.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-filtro"></div>
+
+    <div class="container hero-conteudo">
+      <span class="subtitulo-dourado">ARTESANAL &bull; FEITO NA BRASA</span>
+      <h1>O PONTO ALTO<br />DO SEU DIA.</h1>
+      <p>Blends selecionados diariamente, pão de fermentação natural e molhos autorais preparados na casa.</p>
+      <div class="hero-botoes">
+        <a href="#favoritos" class="btn-dourado">EXPLORAR FAVORITOS</a>
+        <a href="cardapio.pdf" target="_blank" class="btn-borda">O CARDÁPIO</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSSA HISTÓRIA / INSPIRAÇÃO -->
+  <section class="historia" id="historia">
+    <div class="container">
+      <div class="historia-flex">
+        <div class="historia-fotos">
+          <img src="images/kitchen-sink.jpg" alt="Preparo na cozinha" class="foto-principal" />
+          <div class="mini-galeria-flex">
+            <img src="images/first-combo.jpg" alt="Combo 1" />
+            <img src="images/second-combo.jpg" alt="Combo 2" />
+            <img src="images/third-combo.png" alt="Combo 3" />
+            <img src="images/fourth-combo.jpg" alt="Combo 4" />
+          </div>
+        </div>
+
+        <div class="historia-texto">
+          <span class="subtitulo-dourado">NOSSA INSPIRAÇÃO</span>
+          <h2>A excelência começa na escolha de cada ingrediente.</h2>
+          <p>
+            Na <strong>G2P Burguer &amp; Co.</strong>, acreditamos que um hambúrguer memorável nasce da técnica, do respeito ao ponto da carne e de insumos frescos todos os dias.
+          </p>
+          <p>
+            Cada etapa do nosso preparo é pensada para entregar sabor marcante, textura e suculência em cada mordida.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 CARDS DE INGREDIENTES -->
+      <div class="pilares-flex">
+        <div class="pilar-card">
+          <img src="images/burguer.png" alt="O Blend" />
+          <div class="pilar-corpo">
+            <span class="pilar-numero">1. O BLEND</span>
+            <h3>Carnes Selecionadas</h3>
+            <p>Corte exclusivo moído diariamente na casa para garantir marmoreio ideal e suculência na chapa.</p>
+          </div>
+        </div>
+
+        <div class="pilar-card">
+          <img src="images/bread.png" alt="O Pão" />
+          <div class="pilar-corpo">
+            <span class="pilar-numero">2. O PÃO</span>
+            <h3>Brioche Selado</h3>
+            <p>Receita amanteigada de fermentação lenta, selada na manteiga antes da montagem.</p>
+          </div>
+        </div>
+
+        <div class="pilar-card">
+          <img src="images/sauce.png" alt="Os Molhos" />
+          <div class="pilar-corpo">
+            <span class="pilar-numero">3. OS MOLHOS</span>
+            <h3>Receitas da Casa</h3>
+            <p>Maioneses defumadas e geleias artesanais produzidas na nossa cozinha.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OS FAVORITOS DA CASA (CARROSSEL) -->
+  <section class="favoritos" id="favoritos">
+    <div class="container">
+      <div class="titulo-centro">
+        <span class="subtitulo-dourado">SELEÇÃO DO CHEF</span>
+        <h2>OS FAVORITOS DA CASA</h2>
+        <p>Os clássicos mais pedidos pelos nossos clientes, preparados na hora.</p>
+      </div>
+
+      <div class="carrossel-area">
+        <button class="seta-carrossel" id="btnAnterior" aria-label="Anterior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="cards-flex" id="listaCards">
+          <!-- Card 1 -->
+          <div class="burger-card ativo">
+            <div class="burger-img">
+              <img src="images/classic-burguer.png" alt="Classic Burguer" />
+            </div>
+            <div class="burger-info">
+              <div class="burger-topo">
+                <h3>Classic Burguer</h3>
+                <span class="preco">R$ 38,00</span>
+              </div>
+              <p>Blend 180g na brasa, queijo cheddar inglês derretido, picles artesanal, cebola roxa e molho especial G2P no brioche.</p>
+              <button class="btn-adicionar" onclick="adicionarItem('Classic Burguer', 38.00, 'images/classic-burguer.png')">
+                <i class="fa-solid fa-plus"></i> ADICIONAR
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="burger-card">
+            <div class="burger-img">
+              <img src="images/double-smash.png" alt="Double Smash Supremo" />
+            </div>
+            <div class="burger-info">
+              <div class="burger-topo">
+                <h3>Double Smash Supremo</h3>
+                <span class="preco">R$ 44,00</span>
+              </div>
+              <p>Dois discos smash de 100g com crosta caramelizada, duplo cheddar cremoso, bacon crocante e maionese de alho.</p>
+              <button class="btn-adicionar" onclick="adicionarItem('Double Smash Supremo', 44.00, 'images/double-smash.png')">
+                <i class="fa-solid fa-plus"></i> ADICIONAR
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="burger-card">
+            <div class="burger-img">
+              <img src="images/rustic-brie.png" alt="Rustic Brie Burguer" />
+            </div>
+            <div class="burger-info">
+              <div class="burger-topo">
+                <h3>Rustic Brie Burguer</h3>
+                <span class="preco">R$ 42,00</span>
+              </div>
+              <p>Blend 180g, fatia de queijo brie dourado, geleia artesanal de pimenta defumada e rúcula fresca no pão australiano.</p>
+              <button class="btn-adicionar" onclick="adicionarItem('Rustic Brie Burguer', 42.00, 'images/rustic-brie.png')">
+                <i class="fa-solid fa-plus"></i> ADICIONAR
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button class="seta-carrossel" id="btnProximo" aria-label="Próximo">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Bolinhas do Carrossel -->
+      <div class="bolinhas-flex">
+        <button class="bolinha ativa" onclick="irParaSlide(0)" aria-label="Slide 1"></button>
+        <button class="bolinha" onclick="irParaSlide(1)" aria-label="Slide 2"></button>
+        <button class="bolinha" onclick="irParaSlide(2)" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSSO ESPAÇO / UNIDADES -->
+  <section class="espaco" id="unidades">
+    <div class="container espaco-flex">
+      <div class="espaco-midia">
+        <video class="espaco-video" autoplay muted loop playsinline poster="images/dinner-tables.png">
+          <source src="videos/smoke-burguer.mp4" type="video/mp4" />
+        </video>
+        <div class="espaco-fotos-flex">
+          <img src="images/dinner-tables.png" alt="Mesas G2P Burguer" />
+          <img src="images/dinner-organization.jpg" alt="Salão G2P Burguer" />
+        </div>
+      </div>
+
+      <div class="espaco-texto">
+        <span class="subtitulo-dourado">NOSSO ESPAÇO</span>
+        <h2>Um ambiente acolhedor para aproveitar sem pressa.</h2>
+        <p>
+          Projetamos nossa casa nos Jardins com iluminação intimista, cozinha aberta e atendimento próximo para tornar cada visita especial.
+        </p>
+
+        <div class="dados-unidade">
+          <p><i class="fa-solid fa-location-dot"></i> <strong>Endereço:</strong> Rua dos Gastrônomos, 1000 — Jardins</p>
+          <p><i class="fa-regular fa-clock"></i> <strong>Horário:</strong> Terça a domingo, das 18h às 23h</p>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Jardins+Sao+Paulo" target="_blank" class="btn-dourado">
+          COMO CHEGAR
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contato">
+    <div class="container footer-flex">
+      <div class="footer-col footer-marca">
+        <img src="images/logo-footer.png" alt="Logo G2P Burguer & Co." class="logo-footer" />
+        <p>Hamburgueria artesanal dedicada à excelência no preparo e ingredientes selecionados.</p>
+        <div class="redes-flex">
+          <a href="#contato" aria-label="Instagram" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#contato" aria-label="WhatsApp" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="#contato" aria-label="Facebook" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#contato" aria-label="iFood" title="Peça pelo iFood">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M4.5 14.2c2.2 2.4 5.2 3.8 8.5 3.8 3.1 0 5.9-1.2 8-3.3l-1.4-1.4c-1.7 1.7-4 2.7-6.6 2.7-2.7 0-5.2-1.1-7-3.1l-1.5 1.3zm15.3-3.5l-2.8.7.7 2.8 1.5-.4-.3-1.2 1.2-.3-.3-1.6z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>EXPLORE</h4>
+        <ul class="footer-lista">
+          <li><a href="cardapio.pdf" target="_blank">O Cardápio</a></li>
+          <li><a href="#historia">Nossa História</a></li>
+          <li><a href="#favoritos">Favoritos da Casa</a></li>
+          <li><a href="#unidades">Unidades</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTATO</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Rua dos Gastrônomos, 1000 — Jardins</p>
+        <p><i class="fa-solid fa-phone"></i> (11) 99999-0000</p>
+        <p><i class="fa-solid fa-envelope"></i> contato@g2pburguer.com.br</p>
+      </div>
+    </div>
+
+    <div class="footer-copy">
+      <p>&copy; 2026 G2P Burguer &amp; Co. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE CONFIRMAÇÃO AO ADICIONAR -->
+  <div class="modal-fundo" id="modalPedido">
+    <div class="modal-caixa">
+      <div class="modal-icone">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3>Item adicionado!</h3>
+      <p id="textoModal">Continue explorando os favoritos da casa.</p>
+      <div class="modal-botoes-flex">
+        <button class="btn-borda" onclick="fecharModal()">CONTINUAR</button>
+        <button class="btn-dourado" onclick="irParaCarrinho()">VER CARRINHO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAVETA LATERAL DO CARRINHO DE COMPRAS -->
+  <div class="carrinho-fundo" id="carrinhoFundo">
+    <aside class="carrinho-gaveta">
+      <div class="carrinho-topo">
+        <h3><i class="fa-solid fa-bag-shopping"></i> SEU PEDIDO</h3>
+        <button class="carrinho-fechar" id="btnFecharCarrinho" aria-label="Fechar carrinho">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Lista dinâmica preenchida pelo JS -->
+      <div class="carrinho-itens" id="carrinhoItens">
+        <p class="carrinho-vazio">Seu carrinho ainda está vazio.</p>
+      </div>
+
+      <div class="carrinho-rodape">
+        <div class="carrinho-total-flex">
+          <span>Total do pedido:</span>
+          <strong id="carrinhoTotal">R$ 0,00</strong>
+        </div>
+        <button class="btn-dourado btn-finalizar" onclick="finalizarPedido()">
+          FINALIZAR PEDIDO
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
