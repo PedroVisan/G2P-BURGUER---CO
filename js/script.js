@@ -52,7 +52,61 @@ btnProximo.addEventListener("click", function () {
   mostrarSlide(slideAtual + 1);
 });
 
-// 3. CARRINHO DE COMPRAS E MODAL
+// 3. STORIES ("NOSSO ESPAÇO" — ESQUERDA VOLTA, DIREITA AVANÇA)
+const storySlides = document.querySelectorAll(".story-slide");
+const storyBarras = document.querySelectorAll(".story-barra-progresso");
+const tempoStory = 5000; // 5 segundos por imagem
+let storyAtual = 0;
+let timerStory = null;
+
+function iniciarStory(indice) {
+  clearTimeout(timerStory);
+
+  if (indice >= storySlides.length) {
+    storyAtual = 0;
+  } else if (indice < 0) {
+    storyAtual = storySlides.length - 1;
+  } else {
+    storyAtual = indice;
+  }
+
+  storySlides.forEach(function (slide, i) {
+    slide.classList.toggle("ativo", i === storyAtual);
+  });
+
+  storyBarras.forEach(function (barra, i) {
+    barra.style.transition = "none";
+    if (i < storyAtual) {
+      barra.style.width = "100%";
+    } else if (i > storyAtual) {
+      barra.style.width = "0%";
+    } else {
+      barra.style.width = "0%";
+      void barra.offsetWidth;
+      barra.style.transition = "width " + tempoStory + "ms linear";
+      barra.style.width = "100%";
+    }
+  });
+
+  timerStory = setTimeout(function () {
+    iniciarStory(storyAtual + 1);
+  }, tempoStory);
+}
+
+// -1 volta para o story anterior, +1 avança para o próximo
+function mudarStory(direcao) {
+  iniciarStory(storyAtual + direcao);
+}
+
+// Clique direto em uma barrinha específica
+function selecionarStory(evento, indice) {
+  evento.stopPropagation();
+  iniciarStory(indice);
+}
+
+iniciarStory(0);
+
+// 4. CARRINHO DE COMPRAS E MODAL
 let carrinho = [];
 
 const modalPedido = document.getElementById("modalPedido");
@@ -69,7 +123,6 @@ function formatarMoeda(valor) {
 }
 
 function adicionarItem(nome, preco, imagem) {
-  // Verifica se o lanche já está no carrinho
   const itemExistente = carrinho.find(function (item) {
     return item.nome === nome;
   });
