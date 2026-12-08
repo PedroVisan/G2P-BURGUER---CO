@@ -84,7 +84,7 @@ a {
   color: #E0A96D;
 }
 
-/* NAVBAR (#F9F6F0 BEGE LINHO + #1A1A1A PRETO CARVÃO) */
+/* NAVBAR */
 .navbar {
   position: fixed;
   top: 0;
@@ -657,7 +657,7 @@ a {
   background-color: #E0A96D;
 }
 
-/* 4. NOSSO ESPAÇO (STORIES COM ZONA ESQUERDA E DIREITA) */
+/* 4. NOSSO ESPAÇO (STORIES COM TRILHO HORIZONTAL DESLIZÁVEL) */
 .espaco {
   background-color: #2d1e14;
   padding: 80px 0;
@@ -672,22 +672,29 @@ a {
 
 .stories-box {
   flex: 1;
+  width: 100%;
+  height: 360px;
   position: relative;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
   user-select: none;
+  touch-action: pan-y;
+}
+
+.stories-slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.38s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
 }
 
 .story-slide {
-  display: none;
+  flex: 0 0 100%;
   width: 100%;
-  height: 360px;
+  height: 100%;
   object-fit: cover;
-}
-
-.story-slide.ativo {
-  display: block;
 }
 
 .story-zonas {
@@ -768,7 +775,7 @@ a {
   margin-right: 6px;
 }
 
-/* 5. FOOTER (#1A1A1A COM GOOGLE MAPS NO LADO DIREITO E LINHA RETA) */
+/* 5. FOOTER */
 .footer {
   background-color: #1A1A1A;
   color: #F9F6F0;
@@ -1140,7 +1147,6 @@ a {
   }
 
   .historia-flex,
-  .pilares-flex,
   .espaco-flex,
   .footer-flex {
     flex-direction: column;
@@ -1164,6 +1170,72 @@ a {
     padding-left: 0;
   }
 
+  /* CARROSSEL SWIPE HORIZONTAL NOS 3 PILARES NO MOBILE */
+  .pilares-flex {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 16px;
+    padding: 6px 4px 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .pilares-flex::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pilar-card {
+    flex: 0 0 84%;
+    scroll-snap-align: center;
+  }
+
+  /* CARROSSEL SWIPE HORIZONTAL NOS FAVORITOS DA CASA NO MOBILE */
+  .carrossel-area {
+    display: block;
+  }
+
+  .seta-carrossel {
+    display: none;
+  }
+
+  .cards-flex {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 16px;
+    padding: 12px 6px 18px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cards-flex::-webkit-scrollbar {
+    display: none;
+  }
+
+  .burger-card {
+    display: flex;
+    flex: 0 0 85%;
+    scroll-snap-align: center;
+    transform: none !important;
+  }
+
+  /* STORIES COM LARGURA FIXA 100% NO MOBILE */
+  .stories-box {
+    flex: none;
+    width: 100%;
+    max-width: 480px;
+    height: 300px;
+  }
+
+  .espaco-texto {
+    width: 100%;
+  }
+
   .footer-col {
     width: 100%;
     align-items: center;
@@ -1180,15 +1252,6 @@ a {
 
   .mapa-google {
     max-width: 420px;
-  }
-
-  .burger-card {
-    display: none;
-  }
-
-  .burger-card.ativo {
-    display: flex;
-    transform: none;
   }
 }
 
@@ -1224,9 +1287,5 @@ a {
 
   .hero-conteudo h1 {
     font-size: 2.4rem;
-  }
-
-  .story-slide {
-    height: 260px;
   }
 }

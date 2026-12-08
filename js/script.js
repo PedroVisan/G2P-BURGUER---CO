@@ -13,31 +13,41 @@ linksMenu.forEach(function (link) {
   });
 });
 
-// 2. CARROSSEL "OS FAVORITOS DA CASA"
+// 2. CARROSSEL "OS FAVORITOS DA CASA" (DESKTOP + SWIPE MOBILE)
+const listaCards = document.getElementById("listaCards");
 const cards = document.querySelectorAll(".burger-card");
 const bolinhas = document.querySelectorAll(".bolinha");
 const btnAnterior = document.getElementById("btnAnterior");
 const btnProximo = document.getElementById("btnProximo");
 let slideAtual = 0;
 
+function atualizarDestaqueCard(indice) {
+  slideAtual = indice;
+  cards.forEach(function (card, i) {
+    card.classList.toggle("ativo", i === slideAtual);
+  });
+  bolinhas.forEach(function (bolinha, i) {
+    bolinha.classList.toggle("ativa", i === slideAtual);
+  });
+}
+
 function mostrarSlide(indice) {
   if (indice < 0) {
-    slideAtual = cards.length - 1;
+    indice = cards.length - 1;
   } else if (indice >= cards.length) {
-    slideAtual = 0;
-  } else {
-    slideAtual = indice;
+    indice = 0;
   }
 
-  cards.forEach(function (card) {
-    card.classList.remove("ativo");
-  });
-  bolinhas.forEach(function (bolinha) {
-    bolinha.classList.remove("ativa");
-  });
+  atualizarDestaqueCard(indice);
 
-  cards[slideAtual].classList.add("ativo");
-  bolinhas[slideAtual].classList.add("ativa");
+  if (window.innerWidth <= 900 && listaCards && cards[indice]) {
+    const card = cards[indice];
+    const destinoScroll = card.offsetLeft - (listaCards.clientWidth - card.clientWidth) / 2;
+    listaCards.scrollTo({
+      left: destinoScroll,
+      behavior: "smooth"
+    });
+  }
 }
 
 function irParaSlide(indice) {
@@ -52,12 +62,46 @@ btnProximo.addEventListener("click", function () {
   mostrarSlide(slideAtual + 1);
 });
 
-// 3. STORIES ("NOSSO ESPAÇO" — ESQUERDA VOLTA, DIREITA AVANÇA)
+if (listaCards) {
+  listaCards.addEventListener("scroll", function () {
+    if (window.innerWidth > 900) return;
+
+    const centroContainer = listaCards.scrollLeft + listaCards.clientWidth / 2;
+    let maisProximo = 0;
+    let menorDistancia = Infinity;
+
+    cards.forEach(function (card, i) {
+      const centroCard = card.offsetLeft + card.clientWidth / 2;
+      const distancia = Math.abs(centroContainer - centroCard);
+      if (distancia < menorDistancia) {
+        menorDistancia = distancia;
+        maisProximo = i;
+      }
+    });
+
+    if (maisProximo !== slideAtual) {
+      atualizarDestaqueCard(maisProximo);
+    }
+  }, { passive: true });
+}
+
+// 3. STORIES ("NOSSO ESPAÇO" — ARRASTE REAL NO MOUSE E DEDO + CLIQUE ESQUERDA/DIREITA)
+const storiesBox = document.getElementById("storiesEspaco");
+const storiesTrilho = document.querySelector(".stories-slides");
 const storySlides = document.querySelectorAll(".story-slide");
 const storyBarras = document.querySelectorAll(".story-barra-progresso");
 const tempoStory = 5000;
 let storyAtual = 0;
 let timerStory = null;
+let houveArrasteStory = false;
+
+function atualizarPosicaoTrilho(offsetPx = 0, animar = true) {
+  if (!storiesTrilho) return;
+  storiesTrilho.style.transition = animar
+    ? "transform 0.38s cubic-bezier(0.25, 1, 0.5, 1)"
+    : "none";
+  storiesTrilho.style.transform = `translate3d(calc(-${storyAtual * 100}% + ${offsetPx}px), 0, 0)`;
+}
 
 function iniciarStory(indice) {
   clearTimeout(timerStory);
@@ -70,9 +114,7 @@ function iniciarStory(indice) {
     storyAtual = indice;
   }
 
-  storySlides.forEach(function (slide, i) {
-    slide.classList.toggle("ativo", i === storyAtual);
-  });
+  atualizarPosicaoTrilho(0, true);
 
   storyBarras.forEach(function (barra, i) {
     barra.style.transition = "none";
@@ -94,12 +136,83 @@ function iniciarStory(indice) {
 }
 
 function mudarStory(direcao) {
+  if (houveArrasteStory) return;
   iniciarStory(storyAtual + direcao);
 }
 
 function selecionarStory(evento, indice) {
   evento.stopPropagation();
   iniciarStory(indice);
+}
+
+// Arraste interativo unificado (Desktop Mouse + Mobile Touch)
+if (storiesBox && storiesTrilho) {
+  let ponteiroAtivo = false;
+  let inicioX = 0;
+  let inicioY = 0;
+  let deltaAtualX = 0;
+  let arrastandoStory = false;
+
+  storiesBox.addEventListener("pointerdown", function (e) {
+    if (e.target.closest(".stories-barras")) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    ponteiroAtivo = true;
+    inicioX = e.clientX;
+    inicioY = e.clientY;
+    deltaAtualX = 0;
+    arrastandoStory = false;
+    houveArrasteStory = false;
+  });
+
+  window.addEventListener("pointermove", function (e) {
+    if (!ponteiroAtivo) return;
+
+    const dx = e.clientX - inicioX;
+    const dy = e.clientY - inicioY;
+
+    if (!arrastandoStory && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+      arrastandoStory = true;
+      houveArrasteStory = true;
+      clearTimeout(timerStory);
+      storiesBox.style.cursor = "grabbing";
+    }
+
+    if (arrastandoStory) {
+      deltaAtualX = dx;
+      const noLimite = (storyAtual === 0 && dx > 0) || (storyAtual === storySlides.length - 1 && dx < 0);
+      const deslocamento = noLimite ? dx * 0.35 : dx;
+      atualizarPosicaoTrilho(deslocamento, false);
+    }
+  });
+
+  function finalizarArrasteStory() {
+    if (!ponteiroAtivo) return;
+    ponteiroAtivo = false;
+    storiesBox.style.cursor = "";
+
+    if (arrastandoStory) {
+      const limiteTroca = storiesBox.offsetWidth * 0.2;
+      if (deltaAtualX < -limiteTroca) {
+        iniciarStory(storyAtual + 1);
+      } else if (deltaAtualX > limiteTroca) {
+        iniciarStory(storyAtual - 1);
+      } else {
+        iniciarStory(storyAtual);
+      }
+
+      // Libera cliques normais logo após o evento click do navegador disparar
+      setTimeout(function () {
+        houveArrasteStory = false;
+      }, 60);
+    }
+
+    arrastandoStory = false;
+    deltaAtualX = 0;
+  }
+
+  window.addEventListener("pointerup", finalizarArrasteStory);
+  window.addEventListener("pointercancel", finalizarArrasteStory);
 }
 
 iniciarStory(0);
