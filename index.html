@@ -14,7 +14,7 @@
   <header class="navbar" id="topo">
     <div class="container navbar-flex">
       <a href="#topo" class="logo-link">
-        <img src="images/logo-header.png" alt="Logo G2P Burguer & Co." class="logo-header" />
+        <img src="images/logo-footer.png" alt="Logo G2P Burguer & Co." class="logo-header" />
       </a>
 
       <nav class="nav-links" id="navLinks">
@@ -45,10 +45,14 @@
     </video>
     <div class="hero-filtro"></div>
 
-    <div class="container hero-conteudo">
+    <div class="hero-conteudo">
       <span class="subtitulo-dourado">ARTESANAL &bull; FEITO NA BRASA</span>
       <h1>O PONTO ALTO<br />DO SEU DIA.</h1>
-      <p>Blends selecionados diariamente, pão de fermentação natural e molhos autorais preparados na casa.</p>
+      <p>
+        Blends selecionados diariamente,<br />
+        pão de fermentação natural e molhos<br />
+        autorais preparados na casa.
+      </p>
       <div class="hero-botoes">
         <a href="#favoritos" class="btn-dourado">EXPLORAR FAVORITOS</a>
         <a href="cardapio.pdf" target="_blank" class="btn-borda">O CARDÁPIO</a>
@@ -56,7 +60,7 @@
     </div>
   </section>
 
-  <!-- 2. NOSSA INSPIRAÇÃO (VÍDEO 2: smoke-burguer.mp4 + 3 PILARES) -->
+  <!-- 2. NOSSA INSPIRAÇÃO (VÍDEO 2: smoke-burguer.mp4 + CONTROLES + 3 PILARES) -->
   <section class="historia" id="historia">
     <div class="container">
       <div class="titulo-centro-escuro">
@@ -66,16 +70,36 @@
       </div>
 
       <div class="historia-flex">
-        <div class="historia-video-box">
-          <video class="historia-video" autoplay muted loop playsinline poster="images/kitchen-sink.jpg">
+        <div class="historia-video-box" id="videoHistoriaBox">
+          <video class="historia-video" id="videoHistoria" autoplay muted loop playsinline poster="images/kitchen-sink.jpg">
             <source src="videos/smoke-burguer.mp4" type="video/mp4" />
           </video>
+
+          <!-- Controles flutuantes no canto inferior interno do vídeo -->
+          <div class="video-controles">
+            <button type="button" class="btn-video-ctrl" id="btnPlayPause" title="Pausar / Reproduzir" aria-label="Pausar ou reproduzir vídeo">
+              <i class="fa-solid fa-pause" id="iconePlayPause"></i>
+            </button>
+
+            <div class="video-zoom-grupo">
+              <i class="fa-solid fa-magnifying-glass video-lupa-icone" aria-hidden="true"></i>
+              <button type="button" class="btn-video-ctrl" id="btnZoomMenos" title="Diminuir zoom" aria-label="Diminuir zoom">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span class="video-zoom-nivel" id="zoomNivel">1.0x</span>
+              <button type="button" class="btn-video-ctrl" id="btnZoomMais" title="Aumentar zoom" aria-label="Aumentar zoom">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="historia-texto">
-          <h3>Nossa paixão está em cada detalhe.</h3>
+          <h3>Nossa paixão está em<br />cada detalhe.</h3>
           <p>
-            Nossa proposta é valorizar cada ingrediente, cada preparo e cada detalhe para transformar uma refeição em um momento especial.
+            Nossa proposta é valorizar cada ingrediente,<br />
+            cada preparo e cada detalhe para transformar<br />
+            uma refeição em um momento especial.
           </p>
           <div class="assinatura-bloco">
             <strong>O ponto alto do seu dia começa aqui.</strong>
@@ -118,7 +142,7 @@
     </div>
   </section>
 
-  <!-- 3. OS FAVORITOS DA CASA (CARROSSEL) -->
+  <!-- 3. OS FAVORITOS DA CASA (CARROSSEL INTERATIVO) -->
   <section class="favoritos" id="favoritos">
     <div class="container">
       <div class="titulo-centro">
@@ -134,7 +158,7 @@
 
         <div class="cards-flex" id="listaCards">
           <!-- Card 1 -->
-          <div class="burger-card ativo">
+          <div class="burger-card ativo" onclick="irParaSlide(0)">
             <div class="burger-img">
               <img src="images/classic-burguer.png" alt="Classic Burguer" />
             </div>
@@ -145,14 +169,14 @@
                 <span class="preco">R$ 38,00</span>
               </div>
               <p>Blend 180g, queijo derretido, alface fresca e molho especial da casa.</p>
-              <button class="btn-adicionar" onclick="adicionarItem('Classic Burguer', 38.00, 'images/classic-burguer.png')">
+              <button class="btn-adicionar" onclick="event.stopPropagation(); adicionarItem('Classic Burguer', 38.00, 'images/classic-burguer.png')">
                 <i class="fa-solid fa-plus"></i> ADICIONAR
               </button>
             </div>
           </div>
 
           <!-- Card 2 -->
-          <div class="burger-card">
+          <div class="burger-card" onclick="irParaSlide(1)">
             <div class="burger-img">
               <img src="images/double-smash.png" alt="Double Smash Supremo" />
             </div>
@@ -163,14 +187,14 @@
                 <span class="preco">R$ 44,00</span>
               </div>
               <p>Dois discos smash de 100g com crosta caramelizada, duplo cheddar cremoso, bacon crocante e maionese de alho.</p>
-              <button class="btn-adicionar" onclick="adicionarItem('Double Smash Supremo', 44.00, 'images/double-smash.png')">
+              <button class="btn-adicionar" onclick="event.stopPropagation(); adicionarItem('Double Smash Supremo', 44.00, 'images/double-smash.png')">
                 <i class="fa-solid fa-plus"></i> ADICIONAR
               </button>
             </div>
           </div>
 
           <!-- Card 3 -->
-          <div class="burger-card">
+          <div class="burger-card" onclick="irParaSlide(2)">
             <div class="burger-img">
               <img src="images/rustic-brie.png" alt="Rustic Brie Burguer" />
             </div>
@@ -181,7 +205,7 @@
                 <span class="preco">R$ 42,00</span>
               </div>
               <p>Blend 180g, fatia de queijo brie dourado, geleia artesanal de pimenta defumada e rúcula fresca no pão australiano.</p>
-              <button class="btn-adicionar" onclick="adicionarItem('Rustic Brie Burguer', 42.00, 'images/rustic-brie.png')">
+              <button class="btn-adicionar" onclick="event.stopPropagation(); adicionarItem('Rustic Brie Burguer', 42.00, 'images/rustic-brie.png')">
                 <i class="fa-solid fa-plus"></i> ADICIONAR
               </button>
             </div>
@@ -290,9 +314,9 @@
       <!-- Coluna 3: Contato -->
       <div class="footer-col footer-contato">
         <h4>CONTATO</h4>
-        <p><i class="fa-solid fa-location-dot"></i> Rua dos Gastrônomos, 1000 &mdash; Jardins</p>
-        <p><i class="fa-solid fa-phone"></i> (11) 99999-0000</p>
-        <p><i class="fa-solid fa-envelope"></i> contato@g2pburguer.com.br</p>
+        <p class="linha-unica"><i class="fa-solid fa-location-dot"></i> Rua dos Gastrônomos, 1000 &mdash; Jardins</p>
+        <p class="linha-unica"><i class="fa-solid fa-phone"></i> (11) 99999-0000</p>
+        <p class="linha-unica"><i class="fa-solid fa-envelope"></i> contato@g2pburguer.com.br</p>
       </div>
 
       <!-- Coluna 4 (Lado Direito): Google Maps -->

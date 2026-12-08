@@ -55,7 +55,7 @@ btnProximo.addEventListener("click", function () {
 // 3. STORIES ("NOSSO ESPAÇO" — ESQUERDA VOLTA, DIREITA AVANÇA)
 const storySlides = document.querySelectorAll(".story-slide");
 const storyBarras = document.querySelectorAll(".story-barra-progresso");
-const tempoStory = 5000; // 5 segundos por imagem
+const tempoStory = 5000;
 let storyAtual = 0;
 let timerStory = null;
 
@@ -93,12 +93,10 @@ function iniciarStory(indice) {
   }, tempoStory);
 }
 
-// -1 volta para o story anterior, +1 avança para o próximo
 function mudarStory(direcao) {
   iniciarStory(storyAtual + direcao);
 }
 
-// Clique direto em uma barrinha específica
 function selecionarStory(evento, indice) {
   evento.stopPropagation();
   iniciarStory(indice);
@@ -241,3 +239,102 @@ carrinhoFundo.addEventListener("click", function (evento) {
     carrinhoFundo.classList.remove("aberto");
   }
 });
+
+// 5. CONTROLES DE PLAY/PAUSE, ZOOM E ARRASTAR NO VÍDEO ("NOSSA INSPIRAÇÃO")
+const videoBox = document.getElementById("videoHistoriaBox");
+const videoHistoria = document.getElementById("videoHistoria");
+const btnPlayPause = document.getElementById("btnPlayPause");
+const iconePlayPause = document.getElementById("iconePlayPause");
+const btnZoomMais = document.getElementById("btnZoomMais");
+const btnZoomMenos = document.getElementById("btnZoomMenos");
+const zoomNivel = document.getElementById("zoomNivel");
+const videoControles = document.querySelector(".video-controles");
+
+let escalaVideo = 1.0;
+let posX = 0;
+let posY = 0;
+let estaArrastando = false;
+let inicioX = 0;
+let inicioY = 0;
+
+function limitarDeslocamento() {
+  const larguraBox = videoBox.clientWidth;
+  const alturaBox = videoBox.clientHeight;
+  const limiteX = Math.max(0, (larguraBox * (escalaVideo - 1)) / 2);
+  const limiteY = Math.max(0, (alturaBox * (escalaVideo - 1)) / 2);
+
+  posX = Math.max(-limiteX, Math.min(limiteX, posX));
+  posY = Math.max(-limiteY, Math.min(limiteY, posY));
+}
+
+function atualizarTransformVideo() {
+  limitarDeslocamento();
+  videoHistoria.style.transform = `translate3d(${posX}px, ${posY}px, 0) scale(${escalaVideo})`;
+  zoomNivel.textContent = escalaVideo.toFixed(1) + "x";
+  videoBox.classList.toggle("pode-arrastar", escalaVideo > 1.0);
+}
+
+// Play / Pause (2 em 1)
+btnPlayPause.addEventListener("click", function (e) {
+  e.stopPropagation();
+  if (videoHistoria.paused) {
+    videoHistoria.play();
+    iconePlayPause.className = "fa-solid fa-pause";
+  } else {
+    videoHistoria.pause();
+    iconePlayPause.className = "fa-solid fa-play";
+  }
+});
+
+// Zoom +
+btnZoomMais.addEventListener("click", function (e) {
+  e.stopPropagation();
+  if (escalaVideo < 2.0) {
+    escalaVideo = Math.round((escalaVideo + 0.2) * 10) / 10;
+    atualizarTransformVideo();
+  }
+});
+
+// Zoom -
+btnZoomMenos.addEventListener("click", function (e) {
+  e.stopPropagation();
+  if (escalaVideo > 1.0) {
+    escalaVideo = Math.round((escalaVideo - 0.2) * 10) / 10;
+    atualizarTransformVideo();
+  }
+});
+
+// Bloqueia propagação na barra de controles
+videoControles.addEventListener("pointerdown", function (e) {
+  e.stopPropagation();
+});
+
+// Arraste unificado (Mouse + Touch) com Pointer Capture
+videoBox.addEventListener("pointerdown", function (e) {
+  if (escalaVideo <= 1.0) return;
+  e.preventDefault();
+  estaArrastando = true;
+  inicioX = e.clientX - posX;
+  inicioY = e.clientY - posY;
+  videoBox.classList.add("arrastando");
+  videoBox.setPointerCapture(e.pointerId);
+});
+
+videoBox.addEventListener("pointermove", function (e) {
+  if (!estaArrastando) return;
+  posX = e.clientX - inicioX;
+  posY = e.clientY - inicioY;
+  atualizarTransformVideo();
+});
+
+function encerrarArraste(e) {
+  if (!estaArrastando) return;
+  estaArrastando = false;
+  videoBox.classList.remove("arrastando");
+  if (e && e.pointerId !== undefined && videoBox.hasPointerCapture(e.pointerId)) {
+    videoBox.releasePointerCapture(e.pointerId);
+  }
+}
+
+videoBox.addEventListener("pointerup", encerrarArraste);
+videoBox.addEventListener("pointercancel", encerrarArraste);
